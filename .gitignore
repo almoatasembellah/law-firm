@@ -1,0 +1,18 @@
+# Local-only settings (database password etc.)
+app/config.local.php
+
+# Logos uploaded from the admin panel
+uploads/clients/*
+!uploads/clients/.htaccess
+
+# Build / editor output
+mahfouz-site.zip
+mahfouz-update.zip
+.idea/
+.playwright-mcp/
+
+# Contains credentials: never push to a public repo
+README.md
+
+# Local tooling
+.claude/
