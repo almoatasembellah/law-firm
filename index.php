@@ -38,10 +38,40 @@ try {
   <meta name="description" content="Al Mahfouz Law Firm, established in 1990 in Cairo, provides expert counsel in litigation, commercial and sports arbitration, corporate law, contracts and more.">
   <meta name="keywords" content="law firm Egypt, Cairo lawyer, arbitration, sports arbitration, CAS, litigation, FIDIC contracts, corporate law">
   <meta name="theme-color" content="#091057">
+<?php
+  // Link previews (WhatsApp, Facebook, LinkedIn, X). Crawlers don't run JavaScript,
+  // so these tags must be in the HTML the server sends. To change the share image,
+  // replace assets/img/og-image.jpg (1200x630 JPEG, under 300 KB); ?v= updates itself.
+  $siteUrl = rtrim((string) config('site_url', 'https://almahfouzlawfirm.com'), '/');
+  $ogFile = ROOT_DIR . '/assets/img/og-image.jpg';
+  $ogImage = $siteUrl . '/assets/img/og-image.jpg?v=' . (is_file($ogFile) ? filemtime($ogFile) : 1);
+  $ogTitle = 'Al Mahfouz Law Firm | Litigation, Arbitration & Corporate Law in Egypt';
+  $ogDesc = 'Al Mahfouz Law Firm, established in 1990 in Cairo, provides expert counsel in litigation, commercial and sports arbitration, corporate law, contracts and more.';
+?>
+  <link rel="canonical" href="<?= e($siteUrl) ?>/">
+
+  <!-- Open Graph / link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Al Mahfouz Law Firm">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="<?= e($siteUrl) ?>/">
+  <meta property="og:title" content="<?= e($ogTitle) ?>">
+  <meta property="og:description" content="<?= e($ogDesc) ?>">
+  <meta property="og:image" content="<?= e($ogImage) ?>">
+  <meta property="og:image:secure_url" content="<?= e($ogImage) ?>">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Al Mahfouz Law Firm: litigation, arbitration and corporate law, Cairo, Egypt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($ogTitle) ?>">
+  <meta name="twitter:description" content="<?= e($ogDesc) ?>">
+  <meta name="twitter:image" content="<?= e($ogImage) ?>">
+  <meta name="twitter:image:alt" content="Al Mahfouz Law Firm: litigation, arbitration and corporate law, Cairo, Egypt">
 
   <!-- Favicons -->
-  <link href="assets/img/almahfouz.jpg" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/icon-32.png" rel="icon" type="image/png" sizes="32x32">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
